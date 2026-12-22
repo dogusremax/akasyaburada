@@ -362,6 +362,7 @@ footer a{text-decoration:none;color:#fff}
 .kpbas{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center}
 .kpfoto{height:230px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .kpfoto img{width:100%;height:100%;object-fit:cover}
+.pshr{display:flex;gap:8px;justify-content:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#050A30}.pshr .btn{flex:1;max-width:220px;text-align:center;font-size:.8rem;padding:10px 12px}
 .kp3d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .kp3d .bosk{aspect-ratio:4/3}
 .dg{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -468,6 +469,7 @@ footer a{text-decoration:none;color:#fff}
   <div class="sah" id="psah"><img id="pimg" alt=""></div>
   <div class="m3k" id="p3d"></div>
   <div class="alt2"><button class="ic" id="pgeri" type="button" aria-label="Önceki">&#x2039;</button><span class="cnt" id="pcnt"></span><button class="ic" id="pileri" type="button" aria-label="Sonraki">&#x203A;</button><a class="btn dolu" id="pwa" target="_blank" rel="noopener">Bu daireyi sor</a></div>
+  <div class="pshr" id="pshr"><button class="btn" id="pcopy" type="button">Linki kopyala</button><a class="btn dolu" id="pwsh" target="_blank" rel="noopener">WhatsApp'ta gönder</a></div>
 </div>
 <script>
 (function(){
@@ -511,7 +513,9 @@ footer a{text-decoration:none;color:#fff}
     $('c-'+e).addEventListener('click',function(v){var c=v.target.closest('.chip');if(!c)return;sec[e]=c.getAttribute('data-g');ciz(e);track('kat_plani_oda',{etap:e,oda:sec[e]||'tumu'});});
     $('g-'+e).addEventListener('click',function(v){var p=v.target.closest('.pl');if(!p)return;mod=v.target.closest('.b3d')?'3d':'plan';ac(e,+p.getAttribute('data-i'));});
   });
-  var lb=$('plb'),sah=$('psah'),ce='gol',ci=0;
+  var lb=$('plb'),sah=$('psah'),ce='gol',ci=0,cur='';
+  function lnk(pid){return location.origin+location.pathname+'?cb='+Date.now()+'#plan='+pid;}
+  $('pcopy').onclick=function(){var u=lnk(cur),b=this;function ok(){b.textContent='Kopyalandı';setTimeout(function(){b.textContent='Linki kopyala';},1800);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('Linki kopyalayın',u);});else prompt('Linki kopyalayın',u);track('kat_plani_link',{plan:cur});};
   function ac(e,i){
     ce=e;var L=gor[e];ci=(i+L.length)%L.length;var r=L[ci];
     sah.classList.remove('zoom');sah.scrollTop=0;
@@ -524,15 +528,18 @@ footer a{text-decoration:none;color:#fff}
     sah.style.display=mod==='plan'?'':'none';$('p3d').style.display=mod==='3d'?'block':'none';$('pzoom').style.display=$('popen').style.display=mod==='plan'?'':'none';
     if(mod==='3d'){(V3p||(V3p=import('./3d/model3d.js?v=5').then(function(m){V3=m.create($('p3d'),B3);return V3;}))).then(function(v){if(mod==='3d'&&lb.classList.contains('open'))v.show(id3(r));});track('kat_plani_3d',{plan:id3(r)});}
     else if(V3)V3.hide();
+    var pid=e+'/'+id3(r)+(mod==='3d'?'/3d':'');cur=pid;try{history.replaceState(null,'','#plan='+pid);}catch(x){}
+    $('pwsh').href='https://wa.me/?text='+encodeURIComponent('Akasya '+EN[e]+' '+baslik(r)+' '+(mod==='3d'?'3D kat planı':'kat planı')+': '+lnk(pid));
     if(!lb.classList.contains('open')){lb.classList.add('open');document.body.style.overflow='hidden';}
     track('kat_plani_ac',{etap:e,oda:r[2],m2:r[3]});
   }
-  function kapa(){lb.classList.remove('open');document.body.style.overflow='';if(V3)V3.hide();mod='plan';}
+  function kapa(){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}lb.classList.remove('open');document.body.style.overflow='';if(V3)V3.hide();mod='plan';}
   $('pseg').addEventListener('click',function(v){var b=v.target.closest('button');if(!b)return;mod=b.getAttribute('data-m');ac(ce,ci);});
   $('pkap').onclick=kapa;$('pgeri').onclick=function(){ac(ce,ci-1);};$('pileri').onclick=function(){ac(ce,ci+1);};
   $('pzoom').onclick=function(){sah.classList.toggle('zoom');};
   sah.addEventListener('click',function(v){if(v.target===sah)kapa();});
   document.addEventListener('keydown',function(v){if(!lb.classList.contains('open'))return;if(v.key==='Escape')kapa();else if(v.key==='ArrowLeft')ac(ce,ci-1);else if(v.key==='ArrowRight')ac(ce,ci+1);});
+  (function(){var m=/#plan=([a-z]+)\/([a-z]+-\d+)(\/3d)?/.exec(location.hash);if(!m||!gor[m[1]])return;var L=gor[m[1]],i=-1;L.forEach(function(r,k){if(id3(r)===m[2])i=k;});if(i<0)return;mod=(m[3]&&has3(L[i]))?'3d':'plan';ac(m[1],i);})();
   var sx=null,sy=0;
   sah.addEventListener('touchstart',function(v){if(v.touches.length!==1||sah.classList.contains('zoom')){sx=null;return;}sx=v.touches[0].clientX;sy=v.touches[0].clientY;},{passive:true});
   sah.addEventListener('touchend',function(v){if(sx===null)return;var dx=v.changedTouches[0].clientX-sx,dy=v.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))ac(ce,ci+(dx<0?1:-1));sx=null;},{passive:true});
