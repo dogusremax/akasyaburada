@@ -81,7 +81,7 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
     {id:5,ad:'Kuzeydoğu',y:68,p:-20,f:55,pins:[['kent',67.25,-22.13,30],['koru',69.59,-19.73,64],['gol',68.55,-14.94,40]]},
     {id:6,ad:'Kuzey',y:47,p:-25,f:55,pins:[['kent',38.24,-24.48,36],['koru',52.08,-19.86,50],['gol',63.05,-19.73,40]]}
   ];
-  var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*.42);s.p+=3;}});
+  var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*(s.id===1?.8:.42));s.p+=3;if(s.id===1)s.y+=14;}});
   var $=function(i){return document.getElementById(i)};
   var card=$('card'),cb=$('cb'),cur=0,sel=null;
   function pinEl(div,a){var ph=a[1];a=a[0];div.classList.add('pin');div.dataset.k=a;var e=ET[a];div.style.setProperty('--ph',ph+'px');
