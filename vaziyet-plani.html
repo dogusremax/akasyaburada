@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Havadan Vaziyet Planı | Akasya Acıbadem Göl, Koru, Kent</title>
+<meta name="description" content="Akasya Acıbadem'i havadan 360° görün. Göl, Koru ve Kent etaplarına dokunun; kat planlarına ve satılık/kiralık dairelere ulaşın.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="RE/MAX Doğuş">
+<link rel="canonical" href="https://akasyaburada.com/vaziyet-plani.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#050A30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Havadan Vaziyet Planı | Akasya Acıbadem">
+<meta property="og:description" content="Göl, Koru ve Kent etaplarını havadan 360° gezin.">
+<meta property="og:url" content="https://akasyaburada.com/vaziyet-plani.html">
+<meta property="og:image" content="https://akasyaburada.com/img/hero-gol-gece.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/pannellum/pannellum.css">
+<script src="cerez.js" data-ga="G-MLBP00JDP4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MLBP00JDP4');</script>
+<style>
+:root{--navy:#050A30;--red:#DC1C2E;--gol:#2fb8c9;--koru:#5cc26e;--kent:#e9c27a;--soft:#f1f4fa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-ui,sans-serif;color:#fff;overflow:hidden}
+#pano{position:fixed;inset:0}
+.pnlm-container{background:#0b1020}.pnlm-controls-container{display:none}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(rgba(5,10,48,.72),rgba(5,10,48,0));pointer-events:none}
+.top a{pointer-events:auto}
+.back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-size:20px}
+.ttl{flex:1;min-width:0}.ttl b{display:block;font-size:15px;font-weight:800}.ttl span{display:block;font-size:12px;opacity:.85}
+.logo{height:30px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.pin{width:0;height:0;overflow:visible;cursor:pointer}
+.pin .ln{position:absolute;left:0;bottom:0;width:1px;height:var(--ph,34px);background:linear-gradient(#fff,rgba(255,255,255,.25))}
+.pin .dt{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 14px 3px rgba(255,255,255,.7)}
+.pin .lb{position:absolute;left:0;bottom:var(--ph,34px);transform:translateX(-50%);white-space:nowrap;display:flex;gap:7px;align-items:center;padding:6px 12px;border-radius:11px;color:#fff;font-weight:700;font-size:13px;background:rgba(14,22,48,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.32);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .15s}
+.pin .lb i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pin:hover .lb,.pin.sel .lb{background:rgba(220,28,46,.8);border-color:rgba(255,255,255,.7)}
+@media(max-width:600px){.pin .lb{padding:5px 9px;font-size:11.5px}}
+.scenes{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:22px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(5,10,48,0),rgba(5,10,48,.75))}
+.sc{border:1px solid rgba(255,255,255,.4);background:rgba(14,22,48,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.sc.on{background:var(--red);border-color:var(--red)}
+.card{position:fixed;z-index:10;left:50%;bottom:0;width:min(520px,100%);transform:translate(-50%,105%);background:#fff;color:#0f1722;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(5,10,48,.5);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+.card.on{transform:translate(-50%,0)}
+@media(min-width:768px){.card{left:auto;right:20px;bottom:20px;width:320px;border-radius:18px;transform:translateX(calc(100% + 40px))}.card.on{transform:none}}
+.card .x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:1.2rem;color:var(--navy)}
+.card h3{margin:0 34px 4px 0;font-size:1.25rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card p{margin:0 0 10px;font-size:.88rem;line-height:1.4;color:#44506a}
+.card ul{margin:0 0 12px;padding-left:18px;font-size:.84rem;color:#2c3543;line-height:1.5}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts a{text-align:center;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 8px;border-radius:12px;background:var(--soft);color:var(--navy)}
+.acts a.pri{background:var(--red);color:#fff}
+.acts a.wide{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div id="pano"></div>
+<div class="top"><a class="back" href="index.html" aria-label="Ana sayfa">‹</a><div class="ttl"><b>Akasya Acıbadem 360°</b><span id="sub">Etaplara dokunun</span></div><img class="logo" src="assets/dogus-logo.png" alt="RE/MAX Doğuş"></div>
+<div class="scenes" id="scenes"></div>
+<div class="card" id="card"><button class="x" id="cx" aria-label="Kapat">×</button><div id="cb"></div></div>
+<script src="assets/vendor/pannellum/pannellum.js"></script>
+<script>
+(function(){
+  var BASE='https://yenifikirtepeburada.com/assets/vr/s';
+  var ET={
+    gol:{ad:'Göl',c:'#2fb8c9',ph:40,t:'7.500 m²\'lik biyolojik göletin çevresine kurulu, en sakin etap.',li:['36 katlı kule ve 3–10 katlı alçak bloklar','Gölet manzaralı, teraslı daireler']},
+    koru:{ad:'Koru',c:'#5cc26e',ph:70,t:'Yaklaşık 10 bin m²\'lik koru alanının içinde, aileler için ideal etap.',li:['41 katlı kule ve 14 kata kadar bloklar','Ağaçlık alan, çocuk parkları, havuz']},
+    kent:{ad:'Kent',c:'#e9c27a',ph:36,t:'Akasya AVM\'nin üzerinde, rezidans hizmetli kule ve teraslı bloklar.',li:['40 katlı Residence Tower ve Terrace blokları','AVM, sinema ve restoranlara asansörle erişim']}
+  };
+  var SC=[
+    {id:3,ad:'Güney',y:-88,p:-21,f:60,pins:[['kent',-91.53,-20.5,36],['koru',-93.08,-15.9,72],['gol',-87.29,-14.37,40]]},
+    {id:2,ad:'Güneybatı',y:-70,p:-23,f:55,pins:[['kent',-62.55,-21.59,36],['koru',-77.07,-18.53,30],['gol',-75.62,-15.72,86]]}
+  ];
+  var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*.42);s.p+=3;}});
+  var $=function(i){return document.getElementById(i)};
+  var card=$('card'),cb=$('cb'),cur=0,sel=null;
+  function pinEl(div,a){var ph=a[1];a=a[0];div.classList.add('pin');div.dataset.k=a;var e=ET[a];div.style.setProperty('--ph',ph+'px');
+    div.innerHTML='<div class="ln"></div><div class="dt"></div><div class="lb" style="--c:'+e.c+'"><i></i><span>'+e.ad+'</span></div>';}
+  function open(k){sel=k;var e=ET[k];
+    cb.innerHTML='<h3 style="--c:'+e.c+'"><i></i>Akasya '+e.ad+'</h3><p>'+e.t+'</p><ul>'+e.li.map(function(l){return'<li>'+l+'</li>'}).join('')+'</ul>'+
+    '<div class="acts"><a class="pri" href="almak-istiyorum.html?etap='+encodeURIComponent(e.ad)+'">Satılık daireler</a><a href="kiralamak-istiyorum.html?etap='+encodeURIComponent(e.ad)+'">Kiralık</a>'+
+    '<a href="kat-planlari.html#'+k+'">Kat planları</a><a href="https://wa.me/902163151515?text='+encodeURIComponent('Merhaba, akasyaburada.com\'dan yazıyorum. Akasya '+e.ad+' hakkında bilgi almak istiyorum.')+'" rel="noopener">WhatsApp</a></div>';
+    card.classList.add('on');
+    [].forEach.call(document.querySelectorAll('.pin'),function(d){d.classList.toggle('sel',d.dataset.k===k)});}
+  function close(){card.classList.remove('on');sel=null;[].forEach.call(document.querySelectorAll('.pin'),function(d){d.classList.remove('sel')});}
+  $('cx').onclick=close;
+  var scenes={};
+  SC.forEach(function(s,i){scenes['s'+i]={type:'multires',multiRes:{basePath:BASE+s.id,path:'/%l/%s%y_%x',fallbackPath:'/fb3k/%s',extension:'jpg',tileResolution:512,maxLevel:4,cubeResolution:4096},
+    yaw:s.y,pitch:s.p,hfov:s.f,minHfov:15,maxHfov:110,
+    hotSpots:s.pins.map(function(p){return{yaw:p[1],pitch:p[2],cssClass:'pinhs',createTooltipFunc:pinEl,createTooltipArgs:[[p[0],p[3]]],clickHandlerFunc:function(){open(p[0]);}};})};});
+  var v=pannellum.viewer('pano',{default:{firstScene:'s0',sceneFadeDuration:500,autoLoad:true,showControls:false,compass:false,mouseZoom:true,keyboardZoom:true},scenes:scenes});
+  var bar=$('scenes');
+  SC.forEach(function(s,i){var b=document.createElement('button');b.className='sc'+(i?'':' on');b.textContent=s.ad;
+    b.onclick=function(){cur=i;close();v.loadScene('s'+i,s.p,s.y,s.f);[].forEach.call(bar.children,function(x,j){x.classList.toggle('on',j===i)});};bar.appendChild(b);});
+})();
+</script>
+</body>
+</html>
