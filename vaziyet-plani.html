@@ -15,6 +15,7 @@
 <meta property="og:description" content="Göl, Koru ve Kent etaplarını havadan 360° gezin.">
 <meta property="og:url" content="https://akasyaburada.com/vaziyet-plani.html">
 <meta property="og:image" content="https://akasyaburada.com/img/hero-gol-gece.jpg">
+<link rel="preconnect" href="https://yenifikirtepeburada.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -104,7 +105,7 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
     yaw:s.y,pitch:s.p,hfov:s.f,minHfov:15,maxHfov:110,
     hotSpots:s.pins.map(function(p){return{yaw:p[1],pitch:p[2],cssClass:'pinhs',createTooltipFunc:pinEl,createTooltipArgs:[p[0],p[3]],clickHandlerFunc:function(){open(p[0]);}};})};});});
   function sid(i){return 's'+i+(night?'n':'');}
-  var v=pannellum.viewer('pano',{default:{firstScene:sid(0),sceneFadeDuration:500,autoLoad:true,showControls:false,compass:false,mouseZoom:true,keyboardZoom:true},scenes:scenes});
+  var v=pannellum.viewer('pano',{default:{firstScene:sid(0),sceneFadeDuration:350,autoLoad:true,showControls:false,compass:false,mouseZoom:true,keyboardZoom:true},scenes:scenes});
   function setNight(on){night=on;document.body.classList.toggle('night',on);$('tgl').textContent=on?'☀ Gündüz':'☾ Gece';if(v.getScene()!==sid(cur))v.loadScene(sid(cur),v.getPitch(),v.getYaw(),v.getHfov());}
   $('tgl').onclick=function(){AUTO=false;setNight(!night);};setNight(night);
   $('zin').onclick=function(){v.setHfov(Math.max(15,v.getHfov()-12),300);};$('zout').onclick=function(){v.setHfov(Math.min(110,v.getHfov()+12),300);};
