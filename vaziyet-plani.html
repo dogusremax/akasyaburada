@@ -41,8 +41,8 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
 @media(max-width:600px){.pin .lb{padding:5px 9px;font-size:11.5px}}
 .tgl{position:fixed;right:16px;top:calc(56px + env(safe-area-inset-top));z-index:6;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(14,22,48,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:700 13px Figtree,sans-serif;cursor:pointer}
 .zm{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:6;display:grid;gap:8px}.zm button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(14,22,48,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:700 22px/1 Figtree,sans-serif;cursor:pointer}
-.scenes{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:22px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(5,10,48,0),rgba(5,10,48,.75))}
-.sc{border:1px solid rgba(255,255,255,.4);background:rgba(14,22,48,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.scenes{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:22px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(5,10,48,0),rgba(5,10,48,.75))}
+.sc{flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(14,22,48,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
 .sc.on{background:var(--red);border-color:var(--red)}
 .card{position:fixed;z-index:10;left:50%;bottom:0;width:min(520px,100%);transform:translate(-50%,105%);background:#fff;color:#0f1722;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(5,10,48,.5);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
 .card.on{transform:translate(-50%,0)}
@@ -75,9 +75,10 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
     kent:{ad:'Kent',c:'#e9c27a',ph:36,t:'Akasya AVM\'nin üzerinde, rezidans hizmetli kule ve teraslı bloklar.',li:['40 katlı Residence Tower ve Terrace blokları','AVM, sinema ve restoranlara asansörle erişim']}
   };
   var SC=[
+    {id:1,ad:'Kuzeybatı',y:150,p:-33,f:55,pins:[['koru',153.21,-37.22,60],['gol',175.3,-31.44,40]]},
     {id:3,ad:'Güney',y:-88,p:-21,f:60,pins:[['kent',-91.53,-20.5,36],['koru',-93.08,-15.9,72],['gol',-87.29,-14.37,40]]},
     {id:2,ad:'Güneybatı',y:-70,p:-23,f:55,pins:[['kent',-62.55,-21.59,36],['koru',-77.07,-18.53,30],['gol',-75.62,-15.72,86]]},
-    {id:4,ad:'Güneydoğu',y:-27,p:-17,f:50,pins:[['kent',-27.55,-13.8,30],['koru',-24.83,-11.4,60],['gol',-19.63,-10.79,40]]},
+    {id:5,ad:'Kuzeydoğu',y:68,p:-20,f:55,pins:[['kent',67.25,-22.13,30],['koru',69.59,-19.73,64],['gol',68.55,-14.94,40]]},
     {id:6,ad:'Kuzey',y:47,p:-25,f:55,pins:[['kent',38.24,-24.48,36],['koru',52.08,-19.86,50],['gol',63.05,-19.73,40]]}
   ];
   var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*.42);s.p+=3;}});
