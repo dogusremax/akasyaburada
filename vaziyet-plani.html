@@ -90,7 +90,7 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
   var scenes={};
   SC.forEach(function(s,i){scenes['s'+i]={type:'multires',multiRes:{basePath:BASE+s.id,path:'/%l/%s%y_%x',fallbackPath:'/fb3k/%s',extension:'jpg',tileResolution:512,maxLevel:4,cubeResolution:4096},
     yaw:s.y,pitch:s.p,hfov:s.f,minHfov:15,maxHfov:110,
-    hotSpots:s.pins.map(function(p){return{yaw:p[1],pitch:p[2],cssClass:'pinhs',createTooltipFunc:pinEl,createTooltipArgs:[[p[0],p[3]]],clickHandlerFunc:function(){open(p[0]);}};})};});
+    hotSpots:s.pins.map(function(p){return{yaw:p[1],pitch:p[2],cssClass:'pinhs',createTooltipFunc:pinEl,createTooltipArgs:[p[0],p[3]],clickHandlerFunc:function(){open(p[0]);}};})};});
   var v=pannellum.viewer('pano',{default:{firstScene:'s0',sceneFadeDuration:500,autoLoad:true,showControls:false,compass:false,mouseZoom:true,keyboardZoom:true},scenes:scenes});
   var bar=$('scenes');
   SC.forEach(function(s,i){var b=document.createElement('button');b.className='sc'+(i?'':' on');b.textContent=s.ad;
