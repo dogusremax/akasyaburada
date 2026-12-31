@@ -77,13 +77,13 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
     kent:{ad:'Kent',c:'#e9c27a',ph:36,t:'Akasya AVM\'nin üzerinde, rezidans hizmetli kule ve teraslı bloklar.',li:['40 katlı Residence Tower ve Terrace blokları','AVM, sinema ve restoranlara asansörle erişim']}
   };
   var SC=[
+    {id:6,ad:'Kuzey',y:47,p:-28,f:85,pins:[['kent',38.24,-24.48,36],['koru',52.08,-19.86,50],['gol',63.05,-19.73,40]]},
     {id:1,ad:'Kuzeybatı',y:150,p:-33,f:55,pins:[['koru',153.21,-37.22,60],['gol',175.3,-31.44,40]]},
     {id:3,ad:'Güney',y:-88,p:-21,f:60,pins:[['kent',-91.53,-20.5,36],['koru',-93.08,-15.9,72],['gol',-87.29,-14.37,40]]},
     {id:2,ad:'Güneybatı',y:-70,p:-23,f:55,pins:[['kent',-62.55,-21.59,36],['koru',-77.07,-18.53,30],['gol',-75.62,-15.72,86]]},
     {id:4,ad:'Kuzeydoğu',y:-27,p:-17,f:50,pins:[['kent',-27.55,-13.8,30],['koru',-24.83,-11.4,60],['gol',-19.63,-10.79,40]]},
-    {id:6,ad:'Kuzey',y:47,p:-25,f:55,pins:[['kent',38.24,-24.48,36],['koru',52.08,-19.86,50],['gol',63.05,-19.73,40]]}
   ];
-  var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*(s.id===1?.8:.42));s.p+=3;if(s.id===1)s.y+=14;}});
+  var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*(s.id===1?.8:s.id===6?.55:.42));s.p+=3;if(s.id===1)s.y+=14;if(s.id===6)s.p-=6;}});
   var $=function(i){return document.getElementById(i)};
   var card=$('card'),cb=$('cb'),cur=0,sel=null;
   function pinEl(div,a){var ph=a[1];a=a[0];div.classList.add('pin');div.dataset.k=a;var e=ET[a];div.style.setProperty('--ph',ph+'px');
