@@ -126,6 +126,58 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
   $('tgl').onclick=function(){AUTO=false;setNight(!night);};setNight(night);
   $('zin').onclick=function(){v.setHfov(Math.max(15,v.getHfov()-12),300);};$('zout').onclick=function(){v.setHfov(Math.min(110,v.getHfov()+12),300);};
   v.on('error',function(m){try{console.log('vz-hata',m);if(!LOW){sessionStorage.setItem('vzLow','1');location.reload();}else if(!sessionStorage.getItem('vzRetry')){sessionStorage.setItem('vzRetry','1');location.reload();}}catch(e){}});
+  // Mac/Retina'da tuval ile işaretlerin kaymasını (pinler oynuyor) önleyen koruma — Fikirtepe sayfasındakiyle aynı
+  var VPT=0,VPON=false;
+  function wake(){VPT=performance.now();if(!VPON){VPON=true;requestAnimationFrame(vpFix);}}
+  ['mousedown','touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,wake,{passive:true,capture:true});});
+  addEventListener('mousemove',function(e){if(e.buttons)wake();},{passive:true});
+  addEventListener('touchmove',wake,{passive:true});
+  addEventListener('resize',wake);
+  v.on('animatefinished',function(){VPT=performance.now();});
+  // tuval/görüş alanı uyuşmazlığını düzelt; true dönerse yeniden çizim gerekir
+  function fit(r){var c=r&&r.getCanvas&&r.getCanvas();if(!c||document.querySelector('.pnlm-world'))return false;var d=window.devicePixelRatio||1,bad=false;
+    if(c.clientWidth&&(Math.abs(c.width-c.clientWidth*d)>2||Math.abs(c.height-c.clientHeight*d)>2)){r.resize();bad=true;}
+    var g=r.__gl||(r.__gl=c.getContext('webgl')||c.getContext('experimental-webgl'));
+    if(g){var q=g.getParameter(g.VIEWPORT);if(q[0]||q[1]||q[2]!==g.drawingBufferWidth||q[3]!==g.drawingBufferHeight){g.viewport(0,0,g.drawingBufferWidth,g.drawingBufferHeight);bad=true;}}
+    return bad;}
+  // her karede çizmeden hemen önce düzelt: boştayken karo yüklenip yeniden çizilse de görüntü kaymaz (döngü gerekmez)
+  function patch(){try{var r=v.getRenderer();if(!r||r.__vp)return r;var o=r.render;r.__vp=1;
+    // WebGL bağlamı düşerse (Mac'te ekran kartı geçişinde olabilir) sayfayı aynı bakış noktası ve açıyla yeniden aç
+    var cv=r.getCanvas();cv.addEventListener('webglcontextlost',function(e){e.preventDefault();void 0;},false);
+    cv.addEventListener('webglcontextrestored',function(){try{sessionStorage.setItem('vzBak',JSON.stringify([cur+1,v.getPitch(),v.getYaw(),v.getHfov(),night]));}catch(e){}location.reload();},false);
+    r.render=function(){try{if(fit(r))rep('cizim');}catch(e){}return o.apply(r,arguments);};return r;}catch(e){}}
+  // bekçi: 2 sn'de bir (sekme görünürken) tuvali denetler; boştayken bozulursa düzeltip yeniden çizer.
+  // Düzeltme olursa Analytics'e bir kez "vaziyet_duzeltme" olayı gider: gerçek ziyaretçilerde olup olmadığını görürüz.
+  var REP=false;
+  function rep(t){if(REP)return;REP=true;try{window.gtag&&gtag('event','vaziyet_duzeltme',{tur:t,ua:navigator.userAgent.slice(0,90)});}catch(e){}}
+  // başka pencereye geçip dönünce, sekme değişince, sayfa geri gelince: tuvali baştan kurup yeniden çiz
+  // (Safari/Firefox pencere odağı değişince eski çizimi büyütülmüş gösterebiliyor)
+  var TZ=0;
+  function tazele(){clearTimeout(TZ);try{var r=patch();fit(r);v.resize();}catch(e){}wake();TZ=setTimeout(function(){try{v.resize();}catch(e){}},350);}
+  // Mac'te (Retina) pencere arkaya düşüp geri gelince tarayıcı WebGL tuvalini yarım çözünürlükte bırakıp
+  // görüntüyü 2 kat büyütülmüş, sol alta kaymış gösterebiliyor; bu hâl JavaScript'ten okunamıyor.
+  // Bu yüzden pencereye/sekmeye dönülünce çizim belleğini baştan ayırıp yeniden çiz.
+  var GIT=0;
+  function arkada(){GIT=Date.now();}
+  function yenidenKur(){
+    if(!GIT||Date.now()-GIT<250)return;GIT=0;
+    // tuvali önce 1x1'e küçült (tarayıcı eski çizim belleğini atar), bir kare sonra tam boyutta yeniden ayır ve çiz
+    try{var r=v.getRenderer(),c=r&&r.getCanvas();if(!c)return tazele();c.width=c.height=1;window.__vzKurulum=(window.__vzKurulum||0)+1;
+      requestAnimationFrame(function(){requestAnimationFrame(tazele);});}catch(e){tazele();}
+  }
+  addEventListener('blur',function(){arkada();tazele();});
+  addEventListener('focus',function(){tazele();yenidenKur();});
+  addEventListener('pageshow',function(e){if(e.persisted){GIT=1;yenidenKur();}else tazele();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)arkada();else{tazele();yenidenKur();}});
+  setInterval(function(){if(document.hidden)return;try{var r=patch();if(r&&fit(r)){rep('bekci');v.resize();}}catch(e){}},2000);
+  function vpFix(){patch();if(performance.now()-VPT>1500){VPON=false;return;}try{if(fit(v.getRenderer()))v.resize();}catch(e){}
+    requestAnimationFrame(vpFix);}
+  // ekran çözünürlüğü değişirse (pencere Retina/harici ekran arasında taşınınca, tarayıcı yakınlaştırması) tuvali yenile
+  (function dpr(){try{var m=matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)'),f=function(){m.removeEventListener('change',f);try{v.resize();}catch(e){}wake();dpr();};m.addEventListener('change',f);}catch(e){}})();
+  wake();
+  v.on('scenechange',wake);v.on('load',wake);
+  v.on('scenechange',function(){setTimeout(function(){try{v.resize();}catch(e){}},50);});
+  v.on('load',function(){try{v.resize();}catch(e){}});
   var bar=$('scenes');
   SC.forEach(function(s,i){var b=document.createElement('button');b.className='sc'+(i?'':' on');b.textContent=s.ad;
     b.onclick=function(){cur=i;card.classList.remove('on');sel=null;[].forEach.call(document.querySelectorAll('.pin'),function(d){d.classList.remove('sel')});v.loadScene(sid(i),s.p,s.y,s.f);[].forEach.call(bar.children,function(x,j){x.classList.toggle('on',j===i)});};bar.appendChild(b);});
