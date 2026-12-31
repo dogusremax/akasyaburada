@@ -53,6 +53,7 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
 .card h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .card p{margin:0 0 10px;font-size:.88rem;line-height:1.4;color:#44506a}
 .card ul{margin:0 0 12px;padding-left:18px;font-size:.84rem;color:#2c3543;line-height:1.5}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gal::-webkit-scrollbar{display:none}.gal a{flex:none}.gal img{display:block;height:92px;width:auto;border-radius:10px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acts a{text-align:center;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 8px;border-radius:12px;background:var(--soft);color:var(--navy)}
 .acts a.pri{background:var(--red);color:#fff}
@@ -77,21 +78,21 @@ html,body{margin:0;height:100%;background:#0b1020;font-family:'Figtree',system-u
     kent:{ad:'Kent',c:'#e9c27a',ph:36,t:'Akasya AVM\'nin üzerinde, rezidans hizmetli kule ve teraslı bloklar.',li:['40 katlı Residence Tower ve Terrace blokları','AVM, sinema ve restoranlara asansörle erişim']}
   };
   var SC=[
-    {id:6,ad:'Kuzey',y:47,p:-28,f:85,pins:[['kent',38.24,-24.48,36],['koru',52.08,-19.86,50],['gol',63.05,-19.73,40]]},
-    {id:1,ad:'Kuzeybatı',y:150,p:-33,f:55,pins:[['koru',153.21,-37.22,60],['gol',175.3,-31.44,40]]},
-    {id:3,ad:'Güney',y:-88,p:-21,f:60,pins:[['kent',-91.53,-20.5,36],['koru',-93.08,-15.9,72],['gol',-87.29,-14.37,40]]},
-    {id:2,ad:'Güneybatı',y:-70,p:-23,f:55,pins:[['kent',-62.55,-21.59,36],['koru',-77.07,-18.53,30],['gol',-75.62,-15.72,86]]},
-    {id:4,ad:'Kuzeydoğu',y:-27,p:-17,f:50,pins:[['kent',-27.55,-13.8,30],['koru',-24.83,-11.4,60],['gol',-19.63,-10.79,40]]},
+    {id:6,ad:'Kuzey',y:47,p:-28,f:85,pins:[['kent',42.18,-27.78,44],['koru',50.45,-22.79,50],['gol',59.7,-24.4,44]]},
+    {id:1,ad:'Kuzeybatı',y:150,p:-33,f:55,pins:[['koru',147.94,-41.63,50],['gol',172.75,-41.56,44]]},
+    {id:3,ad:'Güney',y:-88,p:-21,f:60,pins:[['kent',-91.71,-22.2,44],['koru',-93.79,-17.33,50],['gol',-87.02,-17.59,44]]},
+    {id:2,ad:'Güneybatı',y:-70,p:-23,f:55,pins:[['kent',-64.75,-24.58,44],['koru',-76.77,-21.12,50],['gol',-72.49,-18.9,60]]},
+    {id:4,ad:'Kuzeydoğu',y:-27,p:-17,f:50,pins:[['kent',-27.27,-14.39,44],['koru',-25.09,-12.37,66],['gol',-19.53,-11.37,50]]},
   ];
   var MOB=innerWidth<700;SC.forEach(function(s){if(MOB){s.f=Math.round(s.f*(s.id===1?.8:s.id===6?.55:.42));s.p+=3;if(s.id===1)s.y+=14;if(s.id===6)s.p-=6;}});
   var $=function(i){return document.getElementById(i)};
   var card=$('card'),cb=$('cb'),cur=0,sel=null;
   function pinEl(div,a){var ph=a[1];a=a[0];div.classList.add('pin');div.dataset.k=a;var e=ET[a];div.style.setProperty('--ph',ph+'px');
     div.innerHTML='<div class="ln"></div><div class="dt"></div><div class="lb" style="--c:'+e.c+'"><i></i><span>'+e.ad+'</span></div>';}
+  var GAL={gol:['gol','gol-3','gol-4','gol-5','gol-6'],koru:['koru','koru-2','koru-3'],kent:['kent','kent-2','kent-4','kent-5']};
   function open(k){sel=k;var e=ET[k];var pp=SC[cur].pins.filter(function(q){return q[0]===k})[0];
-    cb.innerHTML='<h3 style="--c:'+e.c+'"><i></i>Akasya '+e.ad+'</h3><p>'+e.t+'</p><ul>'+e.li.map(function(l){return'<li>'+l+'</li>'}).join('')+'</ul>'+
-    '<div class="acts"><a class="pri" href="almak-istiyorum.html?etap='+encodeURIComponent(e.ad)+'">Satılık daireler</a><a href="kiralamak-istiyorum.html?etap='+encodeURIComponent(e.ad)+'">Kiralık</a>'+
-    '<a href="kat-planlari.html#'+k+'">Kat planları</a><a href="https://wa.me/902163151515?text='+encodeURIComponent('Merhaba, akasyaburada.com\'dan yazıyorum. Akasya '+e.ad+' hakkında bilgi almak istiyorum.')+'" rel="noopener">WhatsApp</a></div>';
+    cb.innerHTML='<h3 style="--c:'+e.c+'"><i></i>Akasya '+e.ad+'</h3><div class="gal">'+GAL[k].map(function(g){return'<a href="img/'+g+'.jpg?v=3" target="_blank" rel="noopener"><img src="img/'+g+'.jpg?v=3" alt="Akasya '+e.ad+'" loading="lazy"></a>'}).join('')+'</div>'+
+    '<div class="acts"><a class="pri wide" href="satilik-deger.html">Dairenizin değerini öğrenin</a><a href="kat-planlari.html#'+k+'">Kat planları</a><a href="https://wa.me/902163151515?text='+encodeURIComponent('Merhaba, akasyaburada.com\'dan yazıyorum. Akasya '+e.ad+' hakkında bilgi almak istiyorum.')+'" rel="noopener">WhatsApp</a></div>';
     card.classList.add('on');if(pp)zoomTo(pp[1],pp[2]);
     [].forEach.call(document.querySelectorAll('.pin'),function(d){d.classList.toggle('sel',d.dataset.k===k)});}
   function zoomTo(yaw,pitch){var W=innerWidth,H=innerHeight,mob=W<700,h=mob?17:24;var f=(W/2)/Math.tan(h*Math.PI/360),cx=W/2,cy=H/2;if(mob)cy=H*.3;else cx=W/2-160;
